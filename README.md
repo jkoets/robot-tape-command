@@ -2,8 +2,6 @@
 
 A Python GUI application for creating custom audio programs for vintage robots that use audio cassette tapes for command input. Compatible with **Robie Sr.** and **OmniBot 2000 series** robots.
 
-![Robot Audio Sequencer](https://img.shields.io/badge/Python-3.7+-blue.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
 
 ## Features
 
@@ -67,9 +65,6 @@ See [USER_GUIDE.md](USER_GUIDE.md) for complete documentation including:
 - Cassette recording process
 - Troubleshooting tips
 
-## Contributing
-
-Contributions welcome! Please feel free to submit pull requests or open issues for bugs and feature requests.
 
 ## License
 

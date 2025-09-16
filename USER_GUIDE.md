@@ -1,7 +1,7 @@
 # Robot Audio Command Sequencer - User Guide
 
 ## Overview
-The Robot Audio Command Sequencer is a powerful tool for creating custom audio programs for vintage robots that use audio cassette tapes for command input. This software is compatible with **Robie Sr.** and **OmniBot 2000 series** robots, allowing you to create sophisticated movement sequences, lighting effects, and voice recordings.
+The Robot Audio Command Sequencer is a tool for creating custom audio programs for vintage robots that use audio cassette tapes for command input. This software is compatible with **Robie Sr.** and **OmniBot 2000 series** robots, allowing you to create sophisticated movement sequences, lighting effects, and voice recordings.
 
 ## Getting Started
 
@@ -118,7 +118,7 @@ The timeline shows your complete command sequence with color-coded blocks:
 
 #### Movement Patterns
 - Use consecutive identical commands for extended actions (no gaps)
-- Add Rest periods for dramatic pauses
+- Add Rest periods for pauses
 - Combine turns with forward movement for complex navigation
 
 #### Voice Integration
@@ -165,21 +165,6 @@ This software generates audio commands compatible with:
 ### File Issues
 - **Cannot import audio**: Ensure file format is supported (WAV, MP3, FLAC, OGG, M4A, AAC)
 - **Project won't load**: Check JSON file format and integrity
-
-## Tips for Best Results
-
-1. **Start Simple**: Begin with basic movement sequences before adding complex voice content
-2. **Test Frequently**: Use the Play button to verify sequences before exporting
-3. **Monitor Levels**: Keep voice recordings in the green/yellow range
-4. **Save Often**: Use Save Project to preserve your work
-5. **Organize Commands**: Use the visual timeline to plan complex sequences
-6. **Cassette Quality**: Use high-quality cassette tapes for reliable robot operation
-
-## Support
-
-For technical support, feature requests, or bug reports, please refer to the project documentation or contact the development team.
-
----
 
 **Compatible Robots:** Robie Sr., OmniBot 2000 series  
 **Audio Format:** Cassette tape input  
