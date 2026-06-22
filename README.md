@@ -2,9 +2,9 @@
 
 A Python GUI application for creating custom audio programs for vintage robots that use audio cassette tapes for command input. Compatible with **Robie Sr.** and **OmniBot 2000 series** robots.
 
-> **New deluxe UI (pywebview).** The app has a redesigned front end. Run it with `python robie_sequencer.py`. 
+> **New UI (pywebview).** The app has a redesigned front end. Run it with `python robie_sequencer.py`. 
 > The original Tkinter version (`robot-audio-sequencer.py`) is unchanged and still works. **The audio engine,
-> data model, smart spacing, recording, save/load and export are identical** — only the shell changed.
+> data model, smart spacing, recording, save/load and export are identical** - only the shell changed.
 
 ![frontend](screenshot.PNG) 
 
@@ -32,7 +32,7 @@ pip install -r requirements.txt
 pip install pygame
 ```
 
-On Windows the deluxe UI renders through the Edge **WebView2** runtime, which ships
+On Windows the UI renders through the Edge **WebView2** runtime, which ships
 with Windows 10/11 (installed automatically with Edge). The three console fonts
 (Baloo 2, Saira Condensed, VT323) are bundled under `web/fonts/`, so the app works
 fully offline.
