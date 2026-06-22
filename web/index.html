@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROBIE SR. — Audio Command Sequencer</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <div class="device" id="device">
+
+    <!-- inner bezel -->
+    <div class="bezel"></div>
+
+    <!-- corner screws -->
+    <div class="screw tl"><i></i></div>
+    <div class="screw tr"><i></i></div>
+    <div class="screw bl"><i></i></div>
+    <div class="screw br"><i></i></div>
+
+    <!-- ======= HEADER ======= -->
+    <div class="header">
+      <div>
+        <div class="wordmark">ROBIE SR.</div>
+        <div class="dymo subtitle">AUDIO&nbsp;&nbsp;COMMAND&nbsp;&nbsp;SEQUENCER</div>
+        <div class="maker">VOXTRON ELECTRONICS &nbsp;·&nbsp; MODEL SQ&#8209;8 &nbsp;·&nbsp; DELUXE PROGRAMMING DECK</div>
+      </div>
+
+      <div class="header-right">
+        <!-- power led -->
+        <div class="hr-col">
+          <div class="led-socket"><div class="led" id="power-led"></div></div>
+          <div class="hr-label">POWER</div>
+        </div>
+        <!-- rocker switch -->
+        <div class="hr-col">
+          <div class="rocker-row">
+            <span class="rk-off">OFF</span>
+            <div class="rocker" id="rocker" title="MAIN power"><div class="paddle"></div></div>
+            <span class="rk-on">ON</span>
+          </div>
+          <div class="hr-label">MAIN</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= DISPLAY FACEPLATE ======= -->
+    <div class="faceplate">
+      <div class="fp-head">
+        <span class="dymo">TIMELINE</span>
+        <div class="fp-readouts">
+          <span class="amber" id="zoom-readout">ZOOM 24px/s</span>
+          <span class="green" id="seq-readout">SEQ 00:00 / 00:00</span>
+        </div>
+      </div>
+
+      <!-- CRT screen -->
+      <div class="crt" id="crt">
+        <div class="crt-grid"></div>
+        <div class="crt-base"></div>
+
+        <!-- scrolling timeline layer (ruler + blocks + playhead all move together) -->
+        <div class="tl-layer" id="tl-layer">
+          <div class="tl-ruler" id="tl-ruler"></div>
+          <div class="tl-blocks" id="tl-blocks"></div>
+          <div class="playhead" id="playhead" style="display:none;">
+            <div class="ph-cap"></div>
+            <div class="ph-bubble" id="ph-bubble">00:00</div>
+          </div>
+        </div>
+        <div class="crt-empty" id="crt-empty">— PROGRAM EMPTY · PRESS A COMMAND KEY —</div>
+
+        <div class="crt-fade"></div>
+        <div class="scan" id="scan"></div>
+        <div class="crt-off" id="crt-off"></div>
+      </div>
+
+      <!-- scroll thumb -->
+      <div class="scrolltrack" id="scrolltrack">
+        <div class="scrollthumb" id="scrollthumb"></div>
+      </div>
+    </div>
+
+    <!-- ======= LOWER CONTROL DECK ======= -->
+    <div class="deck">
+
+      <!-- COMMAND PAD -->
+      <div class="panel">
+        <span class="dymo">COMMAND PAD</span>
+
+        <div class="cmd-top">
+          <!-- D-pad -->
+          <div class="dpad" id="dpad">
+            <div></div>
+            <div class="dkey" data-cmd="Forward" title="Forward">&#9650;</div>
+            <div></div>
+            <div class="dkey" data-cmd="Left" title="Left">&#9664;</div>
+            <div class="dhub"></div>
+            <div class="dkey" data-cmd="Right" title="Right">&#9654;</div>
+            <div></div>
+            <div class="dkey" data-cmd="Back" title="Back">&#9660;</div>
+            <div></div>
+          </div>
+          <div class="legend">
+            <div><span class="dot" style="background:#4f9d52;box-shadow:0 0 4px rgba(79,157,82,.6)"></span>Forward</div>
+            <div><span class="dot" style="background:#cf4438;box-shadow:0 0 4px rgba(207,68,56,.6)"></span>Back</div>
+            <div><span class="dot" style="background:#e0902c;box-shadow:0 0 4px rgba(224,144,44,.6)"></span>Left</div>
+            <div><span class="dot" style="background:#d97a1f;box-shadow:0 0 4px rgba(217,122,31,.6)"></span>Right</div>
+          </div>
+        </div>
+
+        <!-- function keys -->
+        <div class="fnkeys">
+          <div class="key" data-cmd="Light">
+            <span class="led-dot" style="background:radial-gradient(circle at 35% 30%,#f7da66,#e0a81a);box-shadow:0 0 6px rgba(229,180,30,.8)"></span>
+            <span class="key-label">LIGHT</span><span class="key-sub">1.0s</span>
+          </div>
+          <div class="key" data-cmd="Bleep">
+            <span class="led-dot" style="background:radial-gradient(circle at 35% 30%,#bd8ad0,#8044a2);box-shadow:0 0 6px rgba(145,86,168,.75)"></span>
+            <span class="key-label">BLEEP</span><span class="key-sub">1.0s</span>
+          </div>
+          <div class="key" data-cmd="SoundOn">
+            <span class="led-dot" style="background:radial-gradient(circle at 35% 30%,#5fd2d6,#1f8d92);box-shadow:0 0 6px rgba(42,154,160,.75)"></span>
+            <span class="key-label">SND ON</span><span class="key-sub">1.0s</span>
+          </div>
+          <div class="key" data-cmd="SoundOff">
+            <span class="led-dot" style="background:radial-gradient(circle at 35% 30%,#5fd2d6,#1f8d92);box-shadow:0 0 6px rgba(42,154,160,.75)"></span>
+            <span class="key-label">SND OFF</span><span class="key-sub">2.0s</span>
+          </div>
+          <div class="key" id="key-rest">
+            <span class="led-dot" style="background:radial-gradient(circle at 35% 30%,#9a958a,#6c685c);box-shadow:inset 0 0 3px rgba(0,0,0,.4)"></span>
+            <span class="key-label">REST</span><span class="key-sub">SET</span>
+          </div>
+          <div class="key" id="key-clear">
+            <span class="led-dot" style="background:radial-gradient(circle at 35% 30%,#d4d0c6,#a49a82);box-shadow:inset 0 0 3px rgba(0,0,0,.3)"></span>
+            <span class="key-label danger">CLEAR</span><span class="key-sub">ALL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MICROPHONE -->
+      <div class="panel mic-panel">
+        <div class="fp-head" style="margin-bottom:0;">
+          <span class="dymo">MICROPHONE</span>
+          <div class="mic-grille"></div>
+        </div>
+
+        <div class="rec-row">
+          <div class="rec-btn" id="rec-btn">
+            <span class="rec-dot"></span>
+            <span class="rec-label">REC</span>
+          </div>
+          <div class="rec-text">
+            <span class="rt-title">RECORD VOICE</span>
+            <span class="rt-status vt" id="rec-status">&#9679; READY</span>
+            <span class="rt-note">AUTO SND&#8209;ON / SND&#8209;OFF WRAP</span>
+          </div>
+        </div>
+
+        <!-- VU meter -->
+        <div class="vu-wrap">
+          <div class="vu-head">
+            <span class="vu-title">LEVEL</span>
+            <span class="vu-value vt" id="vu-value">&#8722;60.0 dB</span>
+          </div>
+          <div class="vu">
+            <div class="vu-grad"></div>
+            <div class="vu-seg"></div>
+            <div class="vu-veil" id="vu-veil"></div>
+            <div class="vu-sheen"></div>
+          </div>
+          <div class="vu-scale vt"><span>&#8722;60</span><span>&#8722;20</span><span>&#8722;6</span><span>0</span></div>
+        </div>
+
+        <!-- volume knob -->
+        <div class="vol-row">
+          <div class="knob" id="knob" title="Drag vertically or scroll to set volume boost">
+            <div class="knob-notch" id="vol-pointer"></div>
+          </div>
+          <div class="vol-text">
+            <span class="vt-title">VOLUME BOOST</span>
+            <span class="vol-value vt" id="vol-value">1.0&#215;</span>
+            <span class="vol-range">0.1&#215; &nbsp;&middot;&middot;&middot;&middot;&middot;&middot;&middot;&middot; &nbsp;10&#215;</span>
+          </div>
+        </div>
+
+        <!-- import -->
+        <div class="import-wrap">
+          <div class="import-key" id="import-btn">
+            <span class="ik-glyph">&#9633;&#10148;</span>
+            <span class="ik-label">IMPORT AUDIO FILE</span>
+            <span class="ik-sub vt">WAV/MP3</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRANSPORT + TAPE -->
+      <div class="col-c">
+        <!-- transport -->
+        <div class="panel">
+          <span class="dymo">TRANSPORT</span>
+          <div class="transport-keys">
+            <div class="key big" id="play-btn">
+              <span class="t-glyph" style="color:#3f8a46;">&#9654;</span>
+              <span class="key-label">PLAY</span>
+            </div>
+            <div class="key big" id="stop-btn">
+              <span class="t-glyph" style="color:#b03828;font-size:20px;">&#9632;</span>
+              <span class="key-label">STOP</span>
+            </div>
+          </div>
+          <div class="status-lcd">
+            <span class="vt" id="status-led">&#9679; READY</span>
+            <span class="vt green" id="status-time">00:00 / 00:00</span>
+          </div>
+        </div>
+
+        <!-- tape deck -->
+        <div class="panel tape-panel">
+          <span class="dymo">TAPE DECK</span>
+          <div class="cassette">
+            <div class="reel" id="reel-l"><div class="hub"></div></div>
+            <div class="tape-line"></div>
+            <div class="reel" id="reel-r"><div class="hub"></div></div>
+          </div>
+          <div class="tape-keys">
+            <div class="key" id="save-btn"><span class="key-label">SAVE</span><span class="key-sub">.JSON</span></div>
+            <div class="key" id="load-btn"><span class="key-label">LOAD</span><span class="key-sub">.JSON</span></div>
+          </div>
+          <div class="export-key" id="export-btn">
+            <span class="ek-dot"></span>
+            <span class="ek-label">EXPORT — REC TO TAPE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= FOOTER PLATE ======= -->
+    <div class="footer">
+      <div class="vents"><i></i><i></i><i></i><i></i></div>
+      <div class="maker-plate">ROBIE SR.&#8482; HOME ROBOT PROGRAMMER &nbsp;·&nbsp; THE DELUXE SEQUENCING DECK THAT NEVER WAS &nbsp;·&nbsp; &copy; 1986 VOXTRON ELECTRONICS</div>
+      <div class="cat vt">CAT. 60&#8209;2401</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- toast -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -4,6 +4,7 @@
 The Robot Audio Command Sequencer is a tool for creating custom audio programs for vintage robots that use audio cassette tapes for command input. This software is compatible with **Robie Sr.** and **OmniBot 2000 series** robots, allowing you to create sophisticated movement sequences, lighting effects, and voice recordings.
 
 ## Getting Started
+Note: This has been redesigned to look way better. I've left the original program here, but you're going to want to use the new one, robie_sequencer.py. Details in the readme. The functions described here are still applicable to the new version. 
 
 ### System Requirements
 - Python 3.7 or higher

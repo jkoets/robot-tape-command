@@ -2,6 +2,11 @@
 
 A Python GUI application for creating custom audio programs for vintage robots that use audio cassette tapes for command input. Compatible with **Robie Sr.** and **OmniBot 2000 series** robots.
 
+> **New deluxe UI (pywebview).** The app has a redesigned front end. Run it with `python robie_sequencer.py`. 
+> The original Tkinter version (`robot-audio-sequencer.py`) is unchanged and still works. **The audio engine,
+> data model, smart spacing, recording, save/load and export are identical** — only the shell changed.
+
+![frontend](screenshot.png) 
 
 ## Features
 
@@ -14,19 +19,42 @@ A Python GUI application for creating custom audio programs for vintage robots t
 - **Project Save/Load** - JSON-based project files for session management
 - **Audio Export** - MP3/WAV export for cassette recording
 
+
 ## Quick Start
 
 ### Prerequisites
 ```bash
-pip install pygame numpy scipy sounddevice soundfile
+# Deluxe pywebview UI (recommended)
+pip install -r requirements.txt
+#   ↳ pywebview numpy scipy sounddevice soundfile
+
+# Original Tkinter UI also needs pygame:
+pip install pygame
 ```
+
+On Windows the deluxe UI renders through the Edge **WebView2** runtime, which ships
+with Windows 10/11 (installed automatically with Edge). The three console fonts
+(Baloo 2, Saira Condensed, VT323) are bundled under `web/fonts/`, so the app works
+fully offline.
 
 ### Installation
 1. Clone this repository
 2. Ensure robot command WAV files (wav1.wav - wav8.wav) are in the project directory
 3. Run the application:
 ```bash
-python robot-audio-sequencer.py
+python robie_sequencer.py        # deluxe console UI
+# or
+python robot-audio-sequencer.py  # original Tkinter UI
+```
+
+### Project layout (pywebview edition)
+```
+robie_sequencer.py     # native window + UI-less Api backend (audio/threading/export)
+web/
+  index.html           # the console UI
+  styles.css           # design tokens (cream chassis, CRT, keys, VU meter)
+  app.js               # timeline rendering + control wiring + live meters
+  fonts/               # bundled Baloo 2 / Saira Condensed / VT323 (woff2)
 ```
 
 ## Robot Compatibility
@@ -74,4 +102,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 - Compatible with classic Tomy/RadioShack robot series
 - Designed for vintage robot enthusiasts and collectors
-- Built with Python and Tkinter for cross-platform compatibility
+- Built with Python; deluxe UI uses pywebview (HTML/CSS/JS), original UI uses Tkinter

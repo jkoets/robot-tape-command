@@ -1,0 +1,6 @@
+# ROBIE SR. — Audio Command Sequencer (pywebview edition)
+pywebview>=5.0
+numpy
+scipy
+sounddevice
+soundfile

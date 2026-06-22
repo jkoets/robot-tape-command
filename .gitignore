@@ -33,5 +33,15 @@ Thumbs.db
 # Keep the original robot command WAV files
 !wav*.wav
 
+# Runtime / debug artifacts (pywebview edition)
+_debug.log
+_app_stdout.log
+_appshot.png
+
 # Claude Code files
 .claude/
+
+design_handoff_robie_sequencer/
+*.zip
+
+!screenshot.png
