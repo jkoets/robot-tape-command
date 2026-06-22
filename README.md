@@ -6,7 +6,7 @@ A Python GUI application for creating custom audio programs for vintage robots t
 > The original Tkinter version (`robot-audio-sequencer.py`) is unchanged and still works. **The audio engine,
 > data model, smart spacing, recording, save/load and export are identical** — only the shell changed.
 
-![frontend](screenshot.png) 
+![frontend](screenshot.PNG) 
 
 ## Features
 
